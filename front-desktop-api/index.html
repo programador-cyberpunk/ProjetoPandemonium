@@ -1,34 +1,61 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>PANDEMONIUM</title>
-    <link rel="stylesheet" href="style.css"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page - Pandemonum</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
     <main class="container">
-        <header>
-            <h1>Pandemonium</h1>
-            <h2>Pandemonium vive!!!</h2>
-            <span id="status" class="status">Desconectado</span>
+        <header class="navbar">
+            <strong>PANDEMONIUM</strong>
+            <span id="statusHome" clss="status">Verificando....</span>
         </header>
+        <div id="javafxBanner" class="banner-jfx hidden"></div>
 
         <section class="card">
-            <h2>Spring boot</h2>
-        <div class="row">
-            <input id="pandemonium-api" type="text" value="http://localhos:8080/api/model"> <!--acho que ta errado!-->
-            <button id="btnCarregar" itemtype="button">Buscar</button>
-        </div>
-        </section>
+            <h1>Pandemonium</h1>
+            <p class="itm-sub">Home, escolha uma da sportas infernais:</p>
+            <div class="row" style="flex-wrap: wrap; align-items: center;">
+                <span id="infoApi" class="item-sub">API: carregando...</span>
+                <button id="btnPingHome" type="button" class="secundario">Verificar a conexão</button>
+            </div>
 
-        <section class="card">
-            <h2>Sons</h2>
-            <ul id="listarFaixas" class="lista"></ul>
-            <audio id="player" controls></audio>
+            <section class="card">
+                <h2>Páginas</h2>
+                <div class="grid-home">
+                    <a href="usuario.html" class="atalho">
+                    <strong>Usuario</strong>
+                    <span class="item-sub">Perfil</span>
+                    </a>
+
+                    <a href="upload.html" class="atalho">
+                        <strong>Upload</strong>
+                        <span class="item-sub">Enviar faixas</span>
+                    </a>
+                    <a href="favoritos.html" class="atalho">
+                        <strong>Favoritos</strong>
+                        <span class="item-sub">Favoritos</span>
+                    </a>
+
+                    <a href="chamado.html" class="atalho">
+                        <strong>Chamado</strong>
+                        <span class="item-sub">Chamado</span>
+                    </a>
+
+                    <a href="usuario.html" class="atalho">
+                        <strong>Usuario</strong>
+                        <span class="item-sub">Perfil</span>
+                    </a>
+
+                    <a href="configuracoes.html" class="atalho">
+                        <strong>Configurações</strong>
+                        <span class="item-sub">Spring boot e JAVAFX para testes</span>
+                    </a>
+                </div>
+            </section>
         </section>
     </main>
-
-<script src="app.js"></script>
 </body>
 </html>
