@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 
 public class Favorito {
     private Long id;
-    private Long usuiarioId = 1L;
+    private Long id_Usuario = 1L;
     private Long faixaId;
     private LocalDateTime criadoEm = LocalDateTime.now();
 
@@ -27,10 +27,10 @@ public class Favorito {
     }
     public void setId(Long id){this.id = id;}
 
-    public Long getUsuarioId() {
-        return usuarioId;
+    public Long getid_Usuario() {
+        return id_Usuario;
     }
-    public void setUsuarioId(Long usuarioId) { this.usuarioId = usuarioId; }
+    public void setUsuarioId(Long id_Usuario) { this.id_Usuario = id_Usuario; }
 
     public Long getFaixaId(){
         return faixaId;
