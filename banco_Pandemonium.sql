@@ -3,7 +3,7 @@ CREATE DATABASE banco_pandemonium;
 USE banco_pandemonium;
 
 CREATE TABLE usuarios(
- id INT AUTO_INCREMENT PRIMARY KEY,
+ id_usuario INT AUTO_INCREMENT PRIMARY KEY,
  senha VARCHAR(200) NOT NULL,
  email VARCHAR(200) NOT NULL,
  telefone INT (17) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE usuarios(
 );
  
 	CREATE TABLE armazenamento(
-		id INT AUTO_INCREMENT PRIMARY KEY,
+		id_armazen INT AUTO_INCREMENT PRIMARY KEY,
         nome VARCHAR(200) NOT NULL,
         usuario VARCHAR(200) NOT NULL,
         arquivos VARCHAR(200) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE usuarios(
     );
     
     CREATE TABLE audio(
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_audio INT AUTO_INCREMENT PRIMARY KEY,
     nomeOriginal VARCHAR(200) NOT NULL,
     tipoConteudo VARCHAR(200) NOT NULL,
     tamanho FLOAT,
@@ -27,9 +27,15 @@ CREATE TABLE usuarios(
     dataEnvio DATE
     );
 	CREATE TABLE pasta(
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_pasta INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(200) NOT NULL,
     descricao VARCHAR(200) NOT NULL,
     dataCriacao DATE
     );
+    CREATE TABLE favorito(
+    id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    dataAdd DATE,
+    descricao VARCHAR(200) NOT NULL
+    )
  
