@@ -13,14 +13,14 @@ public class Configuracao {
         private Long Id;
 
         private String tema = "dark";
-        private boolean autoPlay = flase;
+        private boolean autoPlay = false;
         private Double volumeNormal = 0.8;
         private String pastaAudio;
 
         public Long getId( Long Id){
-            return id;
+            return Id;
         }
-        public void setId(Long id){this.id = id;}
+        public void setId(Long id){this.Id = id;}
 
         public boolean autoPlay(){
             return autoPlay;
