@@ -1,18 +1,28 @@
-const API_DEFAULT = "http://localhost:8080/api" //nem lembro onome que dei pra essa merda
+const API_DEFAULT = window.location.startsWith("ifsp.edu.br.pandemonium_api")
+    ? `${window.location.origin}/api`: "http//localhost:8080/api";
 
-function getApiBase(){
-    return localStorage.getItem("pandemonium-api") || API_DEFAULT;
-}
-
-function setApiBase(){
-    localStorage.setItem("pandemonium-api", url,replace(/\/+$/, "")); //entendi nada
-}
-
-//notificar o javafx caso seja aberto o webview e eu nao me fuder
-function notificaJavaFX(action, payload = ""){
-    if(window.javaBridge && typeof window.javaBridge.recebEvento === "function"){
-        window.javaBridge.recebEvento(action, JSON.stringify(payload));
-        return true;
+    function getApiBase(){
+        return localStorage.getItem("ifsp.edu.br.pandemonium_api") || API_DEFAULT;
     }
-    return false;
-};
+
+    function setApiBase(novaUrl){
+        const limpa = (novaUrl || "").trim().replace(/\/+$/, "");
+        localStorage.setItem("ifsp.edu.br.pandemonium_api", limpa || API_DEFAULT);
+    }
+
+    function notificaJavaFX(acao, payload = {}){
+            if(window.javaBridge && typeof window.javaBridge.recebEvento === "function"){
+                window.javaBridge.recebEvento(acao, JSON.stringify(payload));
+                return true;
+            }
+         return false;
+    }
+
+    window.onJavaFxEvent = (evento, dados) =>{
+        console.log("[JavaFX -> Front]:", evento, dados);
+        const banner = document.getElementById("javafxBanner");
+            if(banner){
+                banner.textContent = `Desktop JAVAFX conectado, deu certo essa pora!: ${evento}${dados ? `(${dados})` : ""}`;
+                banner.classList.remove("hidden");
+            }
+    };
