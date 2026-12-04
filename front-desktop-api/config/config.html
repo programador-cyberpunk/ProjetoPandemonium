@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pandemonium - Configurações</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <main class="container">
+        <nav class="navbar">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="biblioteca.html">Biblioteca</a>
+            <a href="favorito.html"></a>
+            <a href="config.html" class="ativo">Configurações</a>
+        </div>
+        <span id="statusConfig" class="status">Na maciota</span>
+        </nav>
+
+        <div id="javafxBanner" class="banner-jfx hidden"></div>
+        <section class="card">
+            <h2>Base da API</h2>
+            <div class="row">
+                <input id="inputApiBase" type="text" placeholder="http://localhost:8080/api"/>
+                <button id="btnSalvarUrl" type="button" class="secundario">Salvar URL</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Preferencias de sistema</h2>
+            <form id="formConfig" class="form-grid">
+                <div>
+                    <label for="tema">Tema</label>
+                    <select id="tema" name="tema">
+                        <option value="dark">Trevoso</option>
+                        <option value="light">Claro</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="volumeNormal">Volume Padrão (0.0 a 1.0)</label>
+                    <input id="volumeNormal" name="volumeNormal" type="number" step="0.1" min="0" max="1" value="0.8" />
+                </div>
+
+                <div>
+                    <label for="diretorioAudio">Diretório de Áudio</label>
+                    <input id="diretorioAudio" name="diretorioAudio" type="text" placeholder="Ex.: C:/Musicas/Pandemonium" />
+                </div>
+
+                <div class="checkbox-row">
+                    <input id="autoPlay" name="autoPlay" type="checkbox" />
+                    <label for="autoPlay" style="margin: 0;">Tocar automaticamente ao selecionar faixa (autoPlay)</label>
+                </div>
+
+                <div class="row">
+                    <button type="submit">Salvar Configuração na API</button>
+                    <button id="btnRecarregarConfig" type="button" class="secundario">Recarregar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
