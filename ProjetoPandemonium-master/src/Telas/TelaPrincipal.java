@@ -1,80 +1,90 @@
-    package Telas;
-    import javax.swing.*;
-    import javax.swing.filechooser.FileNameExtensionFilter;
-    import java.awt.FlowLayout;
-    import java.awt.event.ActionEvent.*;
-    import java.awt.event.ActionListener;
-    import java.io.File;
-    import Magicka.AudioDAO;
-    import Login.TelaLogin;
-    import javax.sound.sampled.*;
-    import javax.swing.*;
-    import javax.swing.filechooser.FileNameExtensionFilter;
-    import java.awt.FlowLayout;
-    import java.awt.event.ActionEvent;
-    import java.awt.event.ActionListener;
-    import java.io.File;
-    import Magicka.AudioDAO;
-    import Chamado.ChamadoDAO;
-    import Chamado.Chamado;
+package Telas;
 
-        public class TelaPrincipal extends JFrame {
+import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
 
-            public TelaPrincipal() {
-                super("Menu Principal - Pandemonium");
+public class TelaPrincipal extends JFrame {
+    public TelaPrincipal() {
+        super("Menu Principal - Pandemonium");
 
-                setSize(800, 600);
-                setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-                setLocationRelativeTo(null);
-                setLayout(new FlowLayout());
+        setSize(800, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(new BorderLayout());
 
-                // Menu
-                JMenuBar menuBar = new JMenuBar();
-                JMenu menuArquivo = new JMenu("Arquivo");
-                JMenuItem itemSair = new JMenuItem("Sair");
-                menuArquivo.add(itemSair);
+        JMenuBar menuBar = new JMenuBar();
 
-                JMenu menuChamados = new JMenu("Chamados");
-                JMenuItem itemGerenciarChamados = new JMenuItem("Gerenciar Chamados");
-                menuChamados.add(itemGerenciarChamados);
+        JMenu menuArquivo = new JMenu("Arquivo");
+        JMenuItem itemSair = new JMenuItem("Sair");
+        menuArquivo.add(itemSair);
 
-                menuBar.add(menuArquivo);
-                menuBar.add(menuChamados);
-                setJMenuBar(menuBar);
+        JMenu menuChamados = new JMenu("Chamados");
+        JMenuItem itemGerenciarChamados = new JMenuItem("Gerenciar Chamados");
+        menuChamados.add(itemGerenciarChamados);
 
-                // Ações
-                itemSair.addActionListener(e -> System.exit(0));
+        menuBar.add(menuArquivo);
+        menuBar.add(menuChamados);
 
-                itemGerenciarChamados.addActionListener(e -> {
-                    TelaGerenciadorChamados telaChamados = new TelaGerenciadorChamados();
-                    telaChamados.setVisible(true);
-                });
+        setJMenuBar(menuBar);
 
-                // Botão Upload
-                JButton btnUpload = new JButton("Selecionar Áudio");
-                btnUpload.addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        JFileChooser fileChooser = new JFileChooser();
-                        FileNameExtensionFilter filtro = new FileNameExtensionFilter("Arquivos de Áudio (*.mp3, *.wav, *.ogg)", "mp3", "wav", "ogg");
-                        fileChooser.setFileFilter(filtro);
-                        fileChooser.setAcceptAllFileFilterUsed(false);
-
-                        int retorno = fileChooser.showOpenDialog(TelaPrincipal.this);
-
-                        if (retorno == JFileChooser.APPROVE_OPTION) {
-                            File arquivo = fileChooser.getSelectedFile();
-
-                            AudioDAO audioDAO = new AudioDAO();
-                            if (audioDAO.upload(arquivo, 1)) {
-                                JOptionPane.showMessageDialog(TelaPrincipal.this, "Arquivo enviado e catalogado!");
-                            } else {
-                                JOptionPane.showMessageDialog(TelaPrincipal.this, "Arquivo inválido ou erro no envio!");
-                            }
-                        }
-                    }
-                });
-
-                add(btnUpload);
+        itemSair.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.exit(0);
             }
+        });
+
+        itemGerenciarChamados.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                TelaGerenciadorChamados telaChamados = new TelaGerenciadorChamados();
+                telaChamados.setVisible(true);
+            }
+        });
+
+        JButton btnUpload = new JButton("Selecionar Áudio");
+        btnUpload.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JFileChooser fileChooser = new JFileChooser();
+                FileNameExtensionFilter filtro = new FileNameExtensionFilter(
+                        "Arquivos de Áudio (*.mp3, *.wav, *.ogg)", "mp3", "wav", "ogg"
+                );
+                fileChooser.setFileFilter(filtro);
+                fileChooser.setAcceptAllFileFilterUsed(false);
+
+                int retorno = fileChooser.showOpenDialog(TelaPrincipal.this);
+                if (retorno == JFileChooser.APPROVE_OPTION) {
+                    File arquivo = fileChooser.getSelectedFile();
+                    if (validarArquivoAudio(arquivo)) {
+                        JOptionPane.showMessageDialog(
+                                TelaPrincipal.this,
+                                "Arquivo selecionado com sucesso: " + arquivo.getName()
+                        );
+                    } else {
+                        JOptionPane.showMessageDialog(
+                                TelaPrincipal.this,
+                                "Esse arquivo é inválido."
+                        );
+                    }
+                }
+            }
+        });
+
+        JPanel painelInferior = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        painelInferior.add(btnUpload);
+        add(painelInferior, BorderLayout.SOUTH);
+    }
+
+    private boolean validarArquivoAudio(File arquivo) {
+        if (arquivo == null || !arquivo.exists() || !arquivo.isFile()) {
+            return false;
         }
+        String nome = arquivo.getName().toLowerCase();
+        return nome.endsWith(".mp3") || nome.endsWith(".wav") || nome.endsWith(".ogg");
+    }
+}
