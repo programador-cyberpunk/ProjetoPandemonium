@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width initial-scale=1.0"/>
+    <title>Pandemonium - Biblioteca</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <main class="container">
+        <nav class="navbar">
+            <strong>Pandemonium</strong>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="biblioteca.html" class="ativo">Biblioteca</a>
+                <a href="config.html">Configuracoes</a>
+                <a href="chamados.html">Chamados</a>
+            </div>
+            <span id="statusBib" class="status">Guentai mane</span>
+        </nav>
+
+        <div id="javafxBanner" class="banner-jfx hidden"></div>
+        <section class="card">
+            <h2>Buscar faixas</h2>
+            <ul id="listarFaixas" class="lista"></ul>
+        </section>
+
+        <section class="card">
+            <h3 id="tocandoAgora">Nada selecionado</h3>
+            <audio id="player" controls></audio>
+        </section>
+    </main>
+    <script src="api.js"></script>
+    <script src="bibliotecas.js"></script>
+</body>
+</html>
