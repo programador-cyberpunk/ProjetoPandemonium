@@ -1,25 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Pandemonium - Usuario</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pandemonium — Usuário</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <main class="container">
-        <nav class="navbar">
-          <div class="nav-links">
-            <strong>PANDEMONIUM</strong>
+<main class="container">
+    <nav class="navbar">
+        <strong>PANDEMONIUM</strong>
+        <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="biblioteca.html">Biblioteca</a>
-            <a href="favorito.html">Favoritos</a>
-            <a href="usuario.html" class="ativo">Usuario</a>
-              <a href="config.html">Configurações</a>
-          </div>
-          <span id="statusUsuario" class="status">Guentai....</span>
-        </nav>
-        
-    </main>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="usuario.html" class="ativo">Usuário</a>
+            <a href="configuracoes.html">Configurações</a>
+        </div>
+        <span id="statusUsuario" class="status">Aguardando</span>
+    </nav>
+
+    <div id="javafxBanner" class="banner-jfx hidden"></div>
+
+    <section class="card">
+        <h2>Buscar Usuário</h2>
+        <div class="row">
+            <input id="buscaUsuarioId" type="number" min="1" value="1" placeholder="ID do usuário" style="max-width: 160px;" />
+            <button id="btnBuscarUsuario" type="button" class="secundario">Carregar</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Dados do Usuário</h2>
+        <form id="formUsuario" class="form-grid">
+            <div>
+                <label for="nomeUsuario">Nome</label>
+                <input id="nomeUsuario" name="nome" type="text" placeholder="Nome do usuário" required />
+            </div>
+
+            <div>
+                <label for="emailUsuario">E-mail</label>
+                <input id="emailUsuario" name="email" type="email" placeholder="usuario@exemplo.com" required />
+            </div>
+
+            <div>
+                <label for="bioUsuario">Bio / Perfil</label>
+                <input id="bioUsuario" name="bio" type="text" placeholder="Ex.: Produtor independente, guitarra..." />
+            </div>
+
+            <div class="row">
+                <button type="submit">Salvar Usuário</button>
+                <button id="btnNovoUsuario" type="button" class="secundario">Criar Novo</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="usuario.js"></script>
 </body>
 </html>
