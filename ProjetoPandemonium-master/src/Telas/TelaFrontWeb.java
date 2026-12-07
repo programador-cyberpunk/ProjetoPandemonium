@@ -1,7 +1,6 @@
 package Telas;
 
 import Magicka.ConfiguracaoService;
-import Magicka.Favorito;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import javafx.embed.swing.JFXPanel;
@@ -21,7 +20,7 @@ public class TelaFrontWeb extends JFrame {
     private WebEngine webEngine;
     private FrontDesktopBridge bridge;
 
-    public TelaFrontWeb(String titulo, String caminhoHtml) {
+    public TelaFrontWeb(String titulo, String caminhoOuRecursoHtml) {
         super(titulo);
         setSize(1024, 720);
         setLocationRelativeTo(null);
@@ -30,12 +29,11 @@ public class TelaFrontWeb extends JFrame {
         add(jfxPanel, BorderLayout.CENTER);
 
         ConfiguracaoService configService = new ConfiguracaoService();
-        Favorito favorito = new Favorito();
 
         Platform.runLater(() -> {
             WebView webView = new WebView();
             webEngine = webView.getEngine();
-            bridge = new FrontDesktopBridge(webEngine, configService, favorito);
+            bridge = new FrontDesktopBridge(webEngine, configService);
 
             webEngine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
                 if (newState == Worker.State.SUCCEEDED) {
@@ -44,28 +42,30 @@ public class TelaFrontWeb extends JFrame {
             });
 
             jfxPanel.setScene(new Scene(webView));
-            carregarHtml(caminhoHtml);
+            carregarHtml(caminhoOuRecursoHtml);
         });
     }
 
-    public void carregarHtml(String caminho) {
+    public void carregarHtml(String caminhoOuRecurso) {
         Platform.runLater(() -> {
-            if (webEngine == null || caminho == null || caminho.isBlank()) {
+            if (webEngine == null || caminhoOuRecurso == null || caminhoOuRecurso.isBlank()) {
                 return;
             }
-            Path pathLocal = Path.of(caminho);
+
+            Path pathLocal = Path.of(caminhoOuRecurso);
             if (Files.exists(pathLocal)) {
                 webEngine.load(pathLocal.toUri().toString());
                 return;
             }
-            String recursoNormalizado = caminho.startsWith("/")
-                    ? caminho
-                    : "/" + caminho;
+
+            String recursoNormalizado = caminhoOuRecurso.startsWith("/")
+                    ? caminhoOuRecurso
+                    : "/" + caminhoOuRecurso;
             URL resourceUrl = getClass().getResource(recursoNormalizado);
             if (resourceUrl != null) {
                 webEngine.load(resourceUrl.toExternalForm());
             } else {
-                webEngine.load(caminho);
+                webEngine.load(caminhoOuRecurso);
             }
         });
     }
