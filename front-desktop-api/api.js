@@ -1,85 +1,88 @@
-const apiUrlInput =document.getElementById("apiUrl");
-const btnCarregar = document.getElementById("btnCarregar");
-const listaFaixas = document.getElementById("btnCarregar");
-const player = document.getElementById("player");
-const statusEl = document.getElementById("status");
 
-function setStatus(texto, tipo){
-    statusEl.textContent = texto;
-    statusEl.className = `status ${tipo || ""}`;
+    const saida = document.getElementById("saida");
+
+    function escreverSaida(texto) {
+    saida.textContent = texto;
 }
-async function carregarAudios() {
-    const url = apiUrlInput.value.trim();
-    if(!url) return;
-    setStatus("Conectando, guentai....", "");
-    listaFaixas.innerHTML = "";
-    try{
-        const resp = await fetch(url);
-        if(!resp.ok){
-            throw new Error(`HTTP ${resp.status}`);
-        }
-        const dados = await resp.json();
-        setStatus("Conectando, deu bom");
-        if(!Array.isArray(dados) || dados.length === 0){
-            listaFaixas.innerHTML = '<li class="item">Nenhuma faixa retornada,se fudeu....</li>';
-            return;
-        }
-        dados.forEach((faixa)=>{
-            const li = document.createElement("li");
-            li.className = "item";
-            const titulo = faixa.titulo || faixa.nome || `Faixa #${faixa.id ?? "?"}`;
-            const audioUrl = faixa.urlAudio || faixa.streamUrl || "";
-            const span = document.createElement("span");
-            span.textContent = titulo;
 
-            const btnPlay = document.createElement("button");
-            btnPlay.type = "button";
-            btnPlay.textContent = "Tocar";
-            btnPlay.disable = !audioUrl;
-            btnPlay.addEventListener("click", ()  =>{
-                player.src = audioUrl;
-                player.play();
-            });
-            li.append(span, btnPlay);
-            listaFaixas.appendChild(li);
-        });
-    } catch (err){
-        console.error(err);
-        setStatus(`Erro: ${err.message}`, "Deu bosta");
-        listarFaixas.innerHTML =  `<li class="item">Falha ao consultar o Spring Boot.</li>`;
-    }
+    function preencherFormulario(jsonStr) {
+    try {
+    const cfg = typeof jsonStr === "string" ? JSON.parse(jsonStr) : jsonStr;
+    if (cfg.tema !== undefined) document.getElementById("tema").value = cfg.tema;
+    if (cfg.pastaAudio !== undefined) document.getElementById("pastaAudio").value = cfg.pastaAudio;
+    if (cfg.volumeNormal !== undefined) document.getElementById("volumeNormal").value = cfg.volumeNormal;
+    if (cfg.autoPlay !== undefined) document.getElementById("autoPlay").checked = Boolean(cfg.autoPlay);
+} catch (err) {
+    escreverSaida("Erro ao ler JSON da configuracao: " + err.message);
 }
-btnCarregar.addEventListener("click",carregarAudios);
+}
 
-window.onJavaFxEvent = (msg) =>{
-    console.log("Essa porra veio do JAVAFX, vamo torce pra dar certo: ",msg);
+    window.onJavaFxEvent = function (tipo, payloadJson) {
+    escreverSaida("[EVENTO JAVA] " + tipo + "\n" + payloadJson);
+    if (tipo === "CONFIG_SALVA" || tipo === "BRIDGE_PRONTO") {
+    preencherFormulario(payloadJson);
+}
 };
 
-const API_DEFAULT = window.location.startsWith("ifsp.edu.br.pandemonium_api")
-    ? `${window.location.origin}/api`: "http//localhost:8080/api";
+    document.getElementById("btnCarregarConfig").addEventListener("click", function () {
+    if (!window.javaBridge) {
+    escreverSaida("Erro: window.javaBridge nao encontrado.");
+    return;
+}
+    const cfgJson = window.javaBridge.obterConfiguracaoJson();
+    preencherFormulario(cfgJson);
+    escreverSaida("[CONFIGURACAO ATUAL]\n" + cfgJson);
+});
 
-    function getApiBase(){
-        return localStorage.getItem("ifsp.edu.br.pandemonium_api") || API_DEFAULT;
-    }
+    document.getElementById("btnSalvarConfig").addEventListener("click", function () {
+    if (!window.javaBridge) {
+    escreverSaida("Erro: window.javaBridge nao encontrado.");
+    return;
+}
+    const tema = document.getElementById("tema").value;
+    const autoPlay = document.getElementById("autoPlay").checked;
+    const volumeNormal = parseFloat(document.getElementById("volumeNormal").value) || 0.0;
+    const pastaAudio = document.getElementById("pastaAudio").value;
 
-    function setApiBase(novaUrl){
-        const limpa = (novaUrl || "").trim().replace(/\/+$/, "");
-        localStorage.setItem("ifsp.edu.br.pandemonium_api", limpa || API_DEFAULT);
-    }
+    const retorno = window.javaBridge.salvarConfiguracao(tema, autoPlay, volumeNormal, pastaAudio);
+    escreverSaida("[SALVO]\n" + retorno);
+});
 
-    function notificaJavaFX(acao, payload = {}){
-            if(window.javaBridge && typeof window.javaBridge.recebEvento === "function"){
-                window.javaBridge.recebEvento(acao, JSON.stringify(payload));
-                return true;
+    document.getElementById("btnAdicionarFavorito").addEventListener("click", function () {
+    if (!window.javaBridge) {
+    escreverSaida("Erro: window.javaBridge nao encontrado.");
+    return;
+}
+    const retorno = window.javaBridge.adicionarFavorito(1, 101);
+    escreverSaida("[FAVORITO ADICIONADO]\n" + retorno);
+});
+
+    document.getElementById("btnRemoverFavorito").addEventListener("click", function () {
+    if (!window.javaBridge) {
+    escreverSaida("Erro: window.javaBridge nao encontrado.");
+    return;
+}
+    const retorno = window.javaBridge.removerFavorito(1, 101);
+    escreverSaida("[FAVORITO REMOVIDO]\n" + retorno);
+});
+
+    function formatarSaida(titulo, payload) {
+        let conteudo = payload;
+        if (typeof payload === "string") {
+            try {
+                conteudo = JSON.stringify(JSON.parse(payload), null, 2);
+            } catch (_) {
+                conteudo = payload;
             }
-         return false;
+        } else if (typeof payload === "object" && payload !== null) {
+            conteudo = JSON.stringify(payload, null, 2);
+        }
+        escreverSaida(titulo + "\n" + conteudo);
     }
 
-    window.onJavaFxEvent = (evento, dados) =>{
-        console.log("[JavaFX -> Front]:", evento, dados);
-        const banner = document.getElementById("javafxBanner");
-            if(banner){
-                banner.textContent = `Desktop JAVAFX conectado, deu certo essa pora!: ${evento}${dados ? `(${dados})` : ""}`;
-                banner.classList.remove("hidden");
-            }
+    window.onJavaFxEvent = function (tipo, payload) {
+        formatarSaida("[EVENTO JAVA] " + tipo, payload);
+        if (tipo === "CONFIG_SALVA" || tipo === "BRIDGE_PRONTO") {
+            preencherFormulario(payload);
+        }
     };
