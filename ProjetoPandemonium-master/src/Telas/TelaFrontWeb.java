@@ -20,7 +20,7 @@ public class TelaFrontWeb extends JFrame {
     private WebEngine webEngine;
     private FrontDesktopBridge bridge;
 
-    public TelaFrontWeb(String titulo, String caminhoOuRecursoHtml) {
+    public TelaFrontWeb(String titulo, String caminhoRecursoHtml) {
         super(titulo);
         setSize(1024, 720);
         setLocationRelativeTo(null);
@@ -35,6 +35,21 @@ public class TelaFrontWeb extends JFrame {
             webEngine = webView.getEngine();
             bridge = new FrontDesktopBridge(webEngine, configService);
 
+            webEngine.setOnAlert(event ->
+                    System.out.println("[JS ALERT]: " + event.getData())
+            );
+
+            webEngine.setOnError(event ->
+                    System.err.println("[JS ERROR]: " + event.getMessage())
+            );
+
+            webEngine.getLoadWorker().exceptionProperty().addListener((obs, oldEx, newEx) -> {
+                if (newEx != null) {
+                    System.err.println("[WEBENGINE EXCEPTION]:");
+                    newEx.printStackTrace();
+                }
+            });
+
             webEngine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
                 if (newState == Worker.State.SUCCEEDED) {
                     bridge.registrarNoWindow();
@@ -42,7 +57,7 @@ public class TelaFrontWeb extends JFrame {
             });
 
             jfxPanel.setScene(new Scene(webView));
-            carregarHtml(caminhoOuRecursoHtml);
+            carregarHtml(caminhoRecursoHtml);
         });
     }
 
