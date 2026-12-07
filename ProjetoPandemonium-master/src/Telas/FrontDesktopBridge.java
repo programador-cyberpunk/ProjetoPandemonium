@@ -9,84 +9,99 @@ import netscape.javascript.JSObject;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class FrontDesktopBridge {
-
     private final WebEngine webEngine;
     private final ConfiguracaoService configuracaoService;
     private final List<Favorito> favoritos = new ArrayList<>();
 
-    public FrontDesktopBridge(WebEngine webEngine, ConfiguracaoService configuracaoService) {
-        this.webEngine = webEngine;
-        this.configuracaoService = configuracaoService;
-    }
+  public FrontDesktopBridge(WebEngine, ConfiguracaoService configuracaoService){
+      this.webEngine = new WebEngine;
+      this.configuracaoService = configuracaoService;
+  }
 
-    public void registrarNoWindow() {
-        Platform.runLater(() -> {
-            JSObject window = (JSObject) webEngine.executeScript("window");
-            window.setMember("javaBridge", this);
-        });
-    }
+  public void registrarNoWindow(){
+      Plataform.runLater(() ->{
+          try{
+              JSObject window = (JSObject) webEngine.executeScript("window");
+              window.setMember("javaBridge", this);
+              emitirEvento("BRIDGE_PRONTO", obterConfiguracaoJson());
+          }catch (Exception ex){
+              System.err.println("[Bridge] Deu bosta ao registrar javaBridge: " + ex.getMessage());
+              ex.printStackTrace();
+          }
+      });
+  }
 
-    public String obterConfiguracaoJson() {
-        Configuracao cfg = configuracaoService.obter();
-        if (cfg == null) {
+  public String obterConfiguracaoJson(){
+      Configuracao cfg = configuracaoService.obter();
+        if(cfg == null){
             cfg = new Configuracao();
         }
-        String tema = cfg.getTema() != null ? cfg.getTema() : "dark";
+        String tema = cfg.getTema() != null ? cfg.Tema(): "dark";
         String pasta = cfg.getPastaAudio() != null ? cfg.getPastaAudio() : "";
         return String.format(
-                "{\"tema\":\"%s\",\"autoPlay\":%s,\"volumeNormal\":%.2f,\"pastaAudio\":\"%s\"}",
+                Locale.US
+                "{\tema\":\"%s\",\"autoPlay\"volumeNormal\":%.2f,\"pastaArquivo\":\"%s\"},
                 escaparJson(tema),
                 cfg.IsAutoPlay(),
                 cfg.getVolumeNormal(),
                 escaparJson(pasta)
         );
-    }
+      public String salvarConfiguracao(String tema, boolean autoPlay, double volumeNormal, String pastaAudio) {
+          System.out.println("[Bridge] salvarConfiguracao -> tema=" + tema + ", autoPlay=" + autoPlay + ", vol=" + volumeNormal + ", pasta=" + pastaAudio);
+          Configuracao cfg = configuracaoService.obter();
+          if (cfg == null) {
+              cfg = new Configuracao();
+          }
+          cfg.setTema(tema);
+          cfg.setAutoPlay(autoPlay);
+          cfg.setVolumeNormal(volumeNormal);
+          cfg.setPastaAudio(pastaAudio);
+          configuracaoService.salvar(cfg);
 
-    public void salvarConfiguracao(String tema, boolean autoPlay, double volumeNormal, String pastaAudio) {
-        Configuracao cfg = configuracaoService.obter();
-        if (cfg == null) {
-            cfg = new Configuracao();
-        }
-        cfg.setTema(tema);
-        cfg.setAutoPlay(autoPlay);
-        cfg.setVolumeNormal(volumeNormal);
-        cfg.setPastaAudio(pastaAudio);
-        configuracaoService.salvar(cfg);
-        emitirEvento("CONFIG_SALVA", obterConfiguracaoJson());
-    }
+          String json = obterConfiguracaoJson();
+          emitirEvento("CONFIG_SALVA", json);
+          return json;
+      }
 
-    public void adicionarFavorito(long usuarioId, long faixaId) {
-        Favorito fav = new Favorito();
-        fav.setUsuarioId(usuarioId);
-        fav.setFaixaId(faixaId);
-        favoritos.add(fav);
-        emitirEvento("FAVORITO_ADICIONADO", "{\"usuarioId\":" + usuarioId + ",\"faixaId\":" + faixaId + "}");
-    }
+      public String adicionarFavorito(long usuarioId, long faixaId){
+          System.out.println("[Bridge] adicionarFavorito -> usuarioId=" + usuarioId + ", faixaId=" + faixaId);
+          Favorito fav = new Favorito();
+          fav.setUsuarioId(usuarioId);
+          fav.setFaixaId(faixaId);
+          favoritos.add(fav);
 
-    public void removerFavorito(long usuarioId, long faixaId) {
-        favoritos.removeIf(f ->
-                f.getid_Usuario() != null && f.getid_Usuario() == usuarioId &&
-                        f.getFaixaId() != null && f.getFaixaId() == faixaId
-        );
-        emitirEvento("FAVORITO_REMOVIDO", "{\"usuarioId\":" + usuarioId + ",\"faixaId\":" + faixaId + "}");
-    }
+       String payload = "{\"usuarioId\":" + usuarioId + ",\"faixaId\":" + faixaId + ",\"total\":" + favoritos.size() + "}";
+       emitirEvento("FAVORITO_ADICIONADO", payload);
+       return payload;
+      }
 
-    public void emitirEvento(String tipo, String payloadJson) {
-        String seguro = escaparJson(payloadJson != null ? payloadJson : "{}");
-        Platform.runLater(() -> webEngine.executeScript(
-                "if (window.onJavaFxEvent) { window.onJavaFxEvent('" + escaparJson(tipo) + "', '" + seguro + "'); }"
-        ));
-    }
+      public String removerFavorito(long usuarioId, long faixaId){
+          System.out.println("[Bridge] removerFavorito -> usuarioId=" + usuarioId + ", faixaId=" + faixaId);
+          favoritos.removeIf(f ->
+                  f.getid_Usuario() ! = null && f.getid_Usuario() == usuarioId &&
+              f.getFaixa() != null && f.getFaixaId() == faixaId);
+          String payload = "{\"usuarioId\":" + usuarioId + ",\"faixaId\":" + faixaId + ",\"total\":" + favoritos.size() + "}";
+          emitirEvento("FAVORITO_REMOVIDO", payload);
+          return payload;
+      }
 
-    private String escaparJson(String texto) {
-        if (texto == null) return "";
-        return texto
-                .replace("\\", "\\\\")
-                .replace("\"", "\\\"")
-                .replace("'", "\\'")
-                .replace("\n", "\\n")
-                .replace("\r", "");
-    }
+      public void emitirEvento(String tipo, String payloadJson){
+          String seguro = escaparJson(payloadJson != null ? payloadJson : "{}");
+          Plataform.runLater(() -> webEngine,executeScript(
+              "if (window.onJavaFxEvent) { window.onJavaFxEvent('" + escaparJson(tipo) + "', '" + seguro + "'); }"
+          ));
+      }
+  private String escaparJson(String texto){
+          if(texto == null) return "";
+       return texto
+               .replace("\\","\\\\")
+               .replace("\"", "\\\\")
+               .replace("'", "\\'")
+               .replace("\n", "\\n")
+               .replace("\r", "");
+      }
+  }
 }
