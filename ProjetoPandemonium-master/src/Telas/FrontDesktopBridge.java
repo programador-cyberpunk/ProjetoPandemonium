@@ -45,7 +45,6 @@ public class FrontDesktopBridge {
         String pasta = cfg.getPastaAudio() != null ? cfg.getPastaAudio() : "";
         return String.format(
                 Locale.US,
-                "{\"tema\":\"%s\",\"autoPlay\":%s,\"volumeNormal\":%.2f,\"pastaAudio\":\"%s\"}",
                 escaparJson(tema),
                 cfg.IsAutoPlay(),
                 cfg.getVolumeNormal(),
@@ -71,7 +70,6 @@ public class FrontDesktopBridge {
     }
 
     public String adicionarFavorito(long usuarioId, long faixaId) {
-        System.out.println("[Bridge] adicionarFavorito -> usuarioId=" + usuarioId + ", faixaId=" + faixaId);
         Favorito fav = new Favorito();
         fav.setUsuarioId(usuarioId);
         fav.setFaixaId(faixaId);
@@ -95,10 +93,25 @@ public class FrontDesktopBridge {
     }
 
     public void emitirEvento(String tipo, String payloadJson) {
-        String seguro = escaparJson(payloadJson != null ? payloadJson : "{}");
+        String jsonLimpo = (payloadJson != null && !payloadJson.isBlank()) ? payloadJson : "{}";
+        String tipoEscapado = escaparApenasAspasSimples(tipo);
+        String jsonEscapado = escaparApenasAspasSimples(jsonLimpo);
         Platform.runLater(() -> webEngine.executeScript(
-                "if (window.onJavaFxEvent) { window.onJavaFxEvent('" + escaparJson(tipo) + "', '" + seguro + "'); }"
+                "if (window.onJavaFxEvent) { " +
+                        "  let dado = '" + jsonEscapado + "'; " +
+                        "  try { dado = JSON.parse(dado); } catch (e) {} " +
+                        "  window.onJavaFxEvent('" + tipoEscapado + "', dado); " +
+                        "}"
         ));
+    }
+
+    private String escaparApenasAspasSimples(String texto) {
+        if (texto == null) return "";
+        return texto
+                .replace("\\", "\\\\")
+                .replace("'", "\\'")
+                .replace("\r", "")
+                .replace("\n", "\\n");
     }
 
     private String escaparJson(String texto) {
