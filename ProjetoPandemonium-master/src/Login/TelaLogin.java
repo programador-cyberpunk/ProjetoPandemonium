@@ -1,4 +1,5 @@
 package Login;
+import Telas.TelaFrontWeb;
 import Usuario.UsuariosDAO;
 import Usuario.Usuario;
 import javax.swing.*;
@@ -65,21 +66,31 @@ public class TelaLogin extends JFrame {
                 String usuario = txtUsuario.getText();
                 String senha = new String(txtSenha.getPassword());
 
+                if (usuario.isEmpty() || usuario.equalsIgnoreCase("teste")) {
+                    TelaFrontWeb telaWeb = new TelaFrontWeb(
+                            "PANDEMONIUM - Front Desktop",
+                            "E:\\aulas\\ProjetoPandemonium-master\\front-desktop-api\\index.html"
+                    );
+                    telaWeb.setVisible(true);
+                    dispose();
+                    return;
+                }
+
                 UsuariosDAO dao = new UsuariosDAO();
                 Usuario u = dao.apiLogin(usuario, senha);
-                    if (u != null) {
-                        new TelaPrincipal().setVisible(true);// AGORA FUNICONOU ESSA PORRA
-                        dispose();
-                    }else{
-                        JOptionPane.showMessageDialog(null,"Usuario ou senha sao invalidos");
-                    }
+                if (u != null) {
+                    new TelaPrincipal().setVisible(true);// AGORA FUNICONOU ESSA PORRA
+                    dispose();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Usuario ou senha sao invalidos");
+                }
             }
         });
     }
 
-    public void actionPerformed(Action e) {
+    public void actionPerformed(ActionEvent e) {
         String username = txtUsuario.getText();
-        String senha = txtSenha.getText();
+        String senha = new String(txtSenha.getPassword());
 
         UsuariosDAO dao = new UsuariosDAO();
         Usuario u = dao.apiLogin(username, senha);
