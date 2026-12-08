@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pandemonium - Favoritos</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="container">
+        <nav class="navbar"><strong>PANDEMONIUM</strong></nav>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="biblioteca.html">Biblioteca</a>
+            <a href="chamados.html">Chamados</a>
+            <a href="favorito.html" class="ativo">Favoritos</a>
+            <a href="configuracoes.html">Configuracoes</a>
+        </div>
+        <span id="statusFav" class="status">Aguardando</span>
+        </nav>
+        <div id="javafxBanner" class="banner-jfx hidden"></div>
+
+        <section class="card">
+            <h2>Seus sons favoritos</h2>
+            <div class="row">
+                <input id=usuarioIdInput type="number" min="1" placeholder="ID do cabra" style="max-width: 160px;">
+                <button id="btnAtualizarFav" type="button" class="secundario">Atualizar</button>
+            </div>
+            <ul id="listaFavoritos" class="lista"></ul>
+        </section>
+
+        <section class="card">
+            <h3 id="tocandoFav">Nada foi selecionado</h3>
+            <audio id="playerFav" controls></audio>
+        </section>
+    </main>
+</body>
+</html>

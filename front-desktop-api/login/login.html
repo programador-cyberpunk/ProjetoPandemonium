@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pandemonium — Login</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main class="container">
+    <nav class="navbar">
+        <strong>PANDEMONIUM</strong>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="biblioteca.html">Biblioteca</a>
+            <a href="favoritos.html">Favoritos</a>
+            <a href="usuario.html">Usuário</a>
+            <a href="configuracoes.html">Configurações</a>
+            <a href="login.html" class="ativo">Login</a>
+        </div>
+        <span id="statusLogin" class="status">Desconectado</span>
+    </nav>
+
+    <div id="javafxBanner" class="banner-jfx hidden"></div>
+
+    <section class="card">
+        <h2>Entrar na Conta</h2>
+        <form id="formLogin" class="form-grid">
+            <div>
+                <label for="emailLogin">E-mail ou Usuário</label>
+                <input id="emailLogin" name="email" type="text" placeholder="usuario@exemplo.com" required />
+            </div>
+
+            <div>
+                <label for="senhaLogin">Senha</label>
+                <input id="senhaLogin" name="senha" type="password" placeholder="••••••••" required />
+            </div>
+
+            <div class="row">
+                <button type="submit">Entrar</button>
+                <button id="btnLogout" type="button" class="perigo">Sair</button>
+            </div>
+        </form>
+        <p id="sessaoAtual" class="item-sub">Nenhuma sessão ativa.</p>
+    </section>
+</main>
+
+<script src="api.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

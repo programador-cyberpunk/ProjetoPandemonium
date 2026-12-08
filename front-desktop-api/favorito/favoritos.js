@@ -1,9 +1,4 @@
-const usuarioIdInput = document.getElementById("usuarioIdInput");
-const listaFavoritos = document.getElementById("listaFavoritos");
-const btnAtualizarFav = document.getElementById("btnAtualizarFav");
-const statusFav = document.getElementById("statusFav");
-const playerFav = document.getElementById("playerFav");
-const tocandoFav = document.getElementById("tocandoFav");
+
 //vamo conta com tudo e foda-se
 const usuarioIdInput = document.getElementById("usuarioIdInput");
 const listaFavoritos = document.getElementById("listaFavoritos");
