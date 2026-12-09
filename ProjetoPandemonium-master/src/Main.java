@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.io.InputStream;
 import javax.swing.SwingUtilities;
-
+//mano, seja o que o demonio quiser
 public class Main{
     public static void main(String[] args){
         try{
@@ -21,9 +21,9 @@ public class Main{
         } catch (Throwable t){
 
         }
-     SwingUtilities.invokeLater(() ->{
-         TelaLogin telaLogin = new TelaLogin();
-         telaLogin.setVisible(true);
-     });
+        SwingUtilities.invokeLater(() ->{
+            TelaLogin telaLogin = new TelaLogin();
+            telaLogin.setVisible(true);
+        });
     }
 }
