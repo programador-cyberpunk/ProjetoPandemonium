@@ -1,60 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt=BR">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title> Pandemonium Desktop</title>
+    <meta charset="UTF-8" />
+    <title>Pandemonium</title>
 </head>
-
 <body>
-    <div class="box">
-        <h2>Pandemonium- Sons</h2>
-        <div class="row">
-            <label for="pastaAudio">Diretorio de audios</label>
-            <input id="pastaAudio" type="text" value="ProjetoPandemonium-master\ProjetoPandemonium-master"/>
-        </div>
+<input id="caminhoAudioInput" type="text" placeholder="Caminho do .mp3 ou .wav" />
+<button id="btnImportarAudio" type="button">Importar e Tocar</button>
+<button id="btnListarAudios" type="button">Listar Áudios</button>
 
-        <div class="row">
-            <label for="tema">Tema:</label>
-            <input id="tema" type="text" value="dark"/>
-        </div>
+<div id="listaAudios"></div>
+<div id="tocandoAgora">Nenhuma faixa</div>
+<audio id="playerAudio" controls></audio>
+<pre id="saida">Aguardando...</pre>
 
-        <div class="row">
-            <label for="volumeNormal">Volume (0.0 - 1.0): </label>
-            <input id="volumeNormal" type="number" step="0.05" min="0" max="1" value="0.80"/>
-        </div>
-
-        <div class="row">
-            <label>
-                <input id="autoPlay" type="checkbox" checked/>
-            </label>
-        </div>
-
-       <div class="actions">
-           <button id="btnCarregarConfig" class="sec" type="button">Carregar Configuracoes</button>
-           <button id="btnSalvarConfig" type="button">Salvar Configurações</button>
-       </div>
-
-        <hr style="margin: 20px; border-color: darkblue"/>
-        <h3> Arsenal de sons</h3>
-
-        <div class="row">
-            <label for="caminhoAudioInput">Caminho do arquivo (.mp3. .wav, .ogg, .vctendendeuporra)</label>
-            <input id="caminhoAudioInput" type="text" placeholder="Procura ai"/>
-        </div>
-        <div class="actions">
-            <button id="btnImportarAudio" type="button">Importar o som</button>
-            <button id="btnListarAudio" class="sec" type="button">Atualizar a lista</button>
-        </div>
-
-        <div id="listaAudios" style="margin-top: 14px"></div>
-
-        <div style="margin-top: 16px;">
-            <div id="tocandoAgora" style="margin-bottom: 6px; font-weight: bold">Nada tocando agora</div>
-            <audio id="playerAudio" controls style="width: 100%"></audio>
-        </div>
-
-        <pre id="saida">Pronto.</pre>
-    </div>
+<script src="app.js"></script>
 </body>
 </html>
